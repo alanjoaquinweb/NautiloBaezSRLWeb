@@ -8,7 +8,7 @@ export function CompanyName() {
       <img
         className="company-logo"
         src="/nautilo-baez-logo.png"
-        alt="Logo de Nautilo Baez SRL"
+        alt="Logo de Nautilo Baez Empresa Portuaria"
       />
       <span className="company-name">
         <strong>NAUTILO BAEZ <small>SRL</small></strong>
