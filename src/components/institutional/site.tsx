@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, Menu, X, MapPin, ArrowUpRight } from 'lucide-react';
 import { images, navigation } from '@/lib/content';
-
 export function CompanyName() {
   return (
     <span className="company-brand">
