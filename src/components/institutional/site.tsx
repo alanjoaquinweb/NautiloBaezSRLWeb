@@ -2,8 +2,23 @@ import { Link } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowRight, Menu, X, MapPin, ArrowUpRight } from 'lucide-react';
 import { images, navigation } from '@/lib/content';
-import companyLogo from '@/assets/nautilo-baez-logo.asset.json';
-export function CompanyName(){return <span className="company-brand"><img className="company-logo" src={companyLogo.url} alt="Logo de Nautilo Baez SRL" width={1024} height={1024}/><span className="company-name"><strong>NAUTILO BAEZ <small>SRL</small></strong><span>SERVICIOS PORTUARIOS</span></span></span>}
+
+export function CompanyName() {
+  return (
+    <span className="company-brand">
+      <img
+        className="company-logo"
+        src="/nautilo-baez-logo.png"
+        alt="Logo de Nautilo Baez SRL"
+      />
+      <span className="company-name">
+        <strong>NAUTILO BAEZ <small>SRL</small></strong>
+        <span>SERVICIOS PORTUARIOS</span>
+      </span>
+    </span>
+  );
+}
+
 export function Header(){const [open,setOpen]=useState(false); const [ready,setReady]=useState(false);useEffect(()=>setReady(true),[]);return <header className="site-header"><div className="header-inner"><Link to="/" aria-label="Nautilo Baez SRL — Inicio"><CompanyName/></Link><nav className="desktop-nav" aria-label="Navegación principal">{navigation.map(item=><Link key={item.to} to={item.to} activeProps={{className:'active'}} activeOptions={{exact:true}}>{item.label}{item.to==='/contacto'&&<ArrowUpRight size={14}/>}</Link>)}</nav><button className="menu-toggle" aria-label={open?'Cerrar menú':'Abrir menú'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>{ready&&<span data-testid="site-ready" className="sr-only">Sitio listo</span>}</div>{open&&<nav className="mobile-nav" aria-label="Navegación móvil">{navigation.map(item=><Link key={item.to} to={item.to} onClick={()=>setOpen(false)}>{item.label}</Link>)}</nav>}</header>}
 export function Footer(){return <footer className="site-footer"><div className="container footer-grid"><div><CompanyName/><p>Amarres y estiba.<br/>Puerto de San Pedro.</p></div><div><span className="eyebrow">EL SITIO</span><nav aria-label="Navegación del pie">{navigation.map(item=><Link key={item.to} to={item.to}>{item.label}</Link>)}</nav></div><div><span className="eyebrow">UBICACIÓN Y CONTACTO</span><p>Puerto de San Pedro<br/>Buenos Aires, Argentina.</p><p className="pending-contact">Teléfono: pendiente de confirmación<br/>Correo: pendiente de confirmación</p></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Nautilo Baez SRL. Todos los derechos reservados.</span><span>Identidad y actividad portuaria.</span></div></footer>}
 export function SectionLabel({children}:{children:ReactNode}){return <div className="section-label"><span/>{children}</div>}
