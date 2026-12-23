@@ -49,9 +49,6 @@ function Home() {
           </a>
         </div>
 
-        <span className="hero-caption">
-          IMAGEN ILUSTRATIVA GENERADA · NO ES UN REGISTRO DE LA EMPRESA
-        </span>
       </section>
 
       <section className="container intro-section" id="presentacion">
